@@ -181,3 +181,128 @@ h1 em, h2 em { color: var(--olive); font-weight: 400; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* -------------------------------------------------------
+   Backyard Studio colour + softer shape refinements
+   Dusty sage, softened controls and a lighter footer
+-------------------------------------------------------- */
+:root {
+  --paper: #f6f4ef;
+  --paper-deep: #e9ede6;
+  --ink: #344039;
+  --muted: #737c73;
+  --line: rgba(52, 64, 57, .16);
+  --olive: #879985;
+  --sage: #aab8a4;
+  --sage-deep: #718572;
+  --sage-pale: #e3e9e0;
+}
+
+.button,
+.site-nav .nav-contact,
+.submit-button {
+  border: 1px solid var(--sage-deep);
+  border-radius: 999px;
+}
+
+.button {
+  min-height: 52px;
+  padding: 0 25px;
+  gap: 18px;
+}
+
+.button-dark {
+  background: var(--sage-deep);
+  border-color: var(--sage-deep);
+  color: #fffdf8;
+}
+.button-dark:hover {
+  background: #5f735f;
+  border-color: #5f735f;
+  color: #fffdf8;
+}
+.button-outline {
+  background: rgba(227, 233, 224, .38);
+  border-color: var(--sage-deep);
+  color: var(--ink);
+}
+.button-outline:hover {
+  background: var(--sage-deep);
+  border-color: var(--sage-deep);
+  color: #fffdf8;
+}
+.site-nav .nav-contact {
+  padding: 10px 19px;
+  color: var(--ink);
+  border-color: var(--sage-deep);
+  transition: background .2s ease, color .2s ease;
+}
+.site-nav .nav-contact:hover {
+  background: var(--sage-deep);
+  color: #fffdf8;
+}
+
+.contact-form-wrap,
+.scope-note,
+.form-message,
+.service-card,
+.visualisation-image img,
+.hero-visual img,
+.intro-heading img,
+.about-image img {
+  border-radius: 20px;
+}
+.contact-form-wrap {
+  background: #fbfaf6;
+  padding: clamp(24px, 3.5vw, 42px);
+  border: 1px solid rgba(52, 64, 57, .07);
+}
+.scope-note { background: rgba(255, 255, 255, .52); }
+.working-together { background: #e2e8df; }
+.working-copy p { color: #59665b; }
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  border-radius: 10px;
+  border: 1px solid rgba(52, 64, 57, .18);
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, .48);
+}
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+  border-color: var(--sage-deep);
+  box-shadow: 0 0 0 3px rgba(135, 153, 133, .13);
+}
+.whatsapp-link { border-color: var(--sage-deep); }
+
+.site-footer {
+  padding: 42px max(6vw, calc((100vw - var(--page)) / 2)) 20px;
+  background: #dfe6dc;
+  color: #344039;
+  border-top: 1px solid rgba(52, 64, 57, .08);
+}
+.footer-brand img { filter: none; opacity: 1; }
+.footer-top p { color: #536254; }
+.footer-bottom {
+  border-top-color: rgba(52, 64, 57, .18);
+  color: #687568;
+}
+.back-to-top {
+  color: #455447;
+  padding: 10px 17px;
+  border: 1px solid rgba(71, 91, 73, .35);
+  border-radius: 999px;
+  transition: background .2s ease, color .2s ease;
+}
+.back-to-top:hover { background: var(--sage-deep); color: #fffdf8; }
+
+@media (max-width: 680px) {
+  .site-nav .nav-contact {
+    border: 1px solid var(--sage-deep);
+    border-radius: 999px;
+    padding: 13px 18px;
+  }
+  .contact-form-wrap { border-radius: 18px; }
+}

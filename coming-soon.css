@@ -1,0 +1,2090 @@
+
+/* =========================================================
+BACKYARD STUDIO
+Main Website Styles
+2026
+========================================================= */ 
+
+/* 01. DESIGN TOKENS */ 
+
+:root {
+--bs-linen: #f7f2ea;
+--bs-paper: #fffdf9;
+--bs-shell: #eee6da; 
+
+--bs-ink: #332e2a;
+--bs-ink-soft: #6f675f;
+--bs-ink-muted: #8a8178; 
+
+--bs-coastal: #87917a;
+--bs-coastal-dark: #68745d;
+--bs-coastal-soft: rgba(135, 145, 122, .12); 
+
+--bs-gold: #b89b5e;
+--bs-gold-soft: rgba(184, 155, 94, .15); 
+
+--bs-lavender: #76617f; 
+
+--bs-border: rgba(143, 119, 103, .22);
+--bs-border-soft: rgba(143, 119, 103, .14); 
+
+--bs-white-glass: rgba(255, 253, 249, .82); 
+
+--bs-shadow:
+0 30px 90px rgba(76, 61, 45, .12); 
+
+--bs-shadow-soft:
+0 14px 40px rgba(76, 61, 45, .07); 
+
+--bs-radius: 1.5rem;
+--bs-radius-large: 2.5rem; 
+
+--bs-max: 1180px;
+
+/* BACKYARD STORIES: reflective, parchment and lavender */
+--stories-parchment: #F8F5EE;
+--stories-paper: #FFFDF9;
+--stories-lavender: #76617F;
+--stories-mauve: #A99BB0;
+--stories-taupe: #B7A99A;
+--stories-gold: #B89B5E;
+--stories-ink: #332E2A;
+
+/* DEARLY YOURS: warm ivory, sage and quiet rose */
+--dearly-ivory: #F5F0E8;
+--dearly-taupe: #B7A99A;
+--dearly-sage: #7D8877;
+--dearly-rose: #D8BFC0;
+--dearly-gold: #B69B70;
+--dearly-cocoa: #51483F;
+}
+
+
+/* 02. RESET */ 
+
+*,
+*::before,
+*::after {
+box-sizing: border-box;
+} 
+
+html {
+scroll-behavior: smooth;
+scroll-padding-top: 2rem;
+} 
+
+body {
+min-width: 320px;
+margin: 0; 
+
+color: var(--bs-ink); 
+
+background:
+radial-gradient(
+circle at 12% 8%,
+rgba(184, 155, 94, .14),
+transparent 28rem
+),
+radial-gradient(
+circle at 88% 18%,
+rgba(135, 145, 122, .10),
+transparent 30rem
+),
+linear-gradient(
+135deg,
+var(--bs-linen) 0%,
+var(--bs-paper) 54%,
+var(--bs-shell) 100%
+); 
+
+font-family: "Inter", "Segoe UI", Arial, sans-serif;
+font-size: clamp(1rem, .96rem + .2vw, 1.1rem);
+line-height: 1.7; 
+
+-webkit-font-smoothing: antialiased;
+text-rendering: optimizeLegibility;
+} 
+
+img {
+display: block;
+max-width: 100%;
+} 
+
+a {
+color: inherit;
+} 
+
+button,
+input,
+textarea {
+font: inherit;
+} 
+
+p {
+margin: 0 0 1.15rem;
+color: var(--bs-ink-soft);
+} 
+
+h1,
+h2,
+h3 {
+margin: 0;
+color: var(--bs-ink);
+font-family: "Cormorant Garamond", Georgia, serif;
+font-weight: 600;
+letter-spacing: .01em;
+} 
+
+h1 {
+font-size: clamp(3.3rem, 7vw, 6.3rem);
+line-height: .91;
+} 
+
+h2 {
+font-size: clamp(2.3rem, 5vw, 4rem);
+line-height: .98;
+} 
+
+h3 {
+font-size: clamp(1.55rem, 2.5vw, 2rem);
+line-height: 1.08;
+} 
+
+:focus-visible {
+outline: 3px solid rgba(135, 145, 122, .55);
+outline-offset: 4px;
+}
+::selection
+{
+color: var(--bs-ink);
+background: rgba(135, 145, 122, .18);
+}
+
+
+/* 03. ACCESSIBILITY */ 
+
+.skip-link {
+position: fixed;
+z-index: 1000;
+top: 1rem;
+left: 1rem; 
+
+padding: .65rem .9rem;
+border-radius: .6rem; 
+
+color: white;
+background: var(--bs-ink); 
+
+text-decoration: none;
+transform: translateY(-180%);
+transition: transform .2s ease;
+} 
+
+.skip-link:focus {
+transform: translateY(0);
+}
+
+
+/* 04. PAGE SHELL */ 
+
+.coming-soon-page {
+min-height: 100vh;
+} 
+
+.coming-soon-shell {
+width: min(var(--bs-max), calc(100% - 2rem));
+margin-inline: auto;
+padding: 1.25rem 0 3rem;
+} 
+
+section[id] {
+scroll-margin-top: 2rem;
+}
+
+
+/* 05. NAVIGATION */ 
+
+.studio-site-header {
+position: relative;
+z-index: 20;
+} 
+
+.coming-soon-topline {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 1.5rem; 
+
+min-height: 78px;
+margin-bottom: 1.25rem;
+} 
+
+.brand-home {
+display: inline-flex;
+align-items: center;
+flex: 0 0 auto;
+} 
+
+.brand-home img {
+width: 76px;
+height: auto;
+border-radius: .8rem;
+} 
+
+.studio-navigation {
+display: flex;
+align-items: center;
+justify-content: flex-end;
+flex-wrap: wrap;
+gap: .55rem 1.15rem; 
+
+font-size: .78rem;
+} 
+
+.studio-navigation a {
+padding: .45rem .15rem;
+color: var(--bs-ink);
+text-decoration: none;
+transition: color .2s ease;
+} 
+
+.studio-navigation a:hover {
+color: var(--bs-coastal-dark);
+} 
+
+.studio-navigation .nav-contact {
+padding: .65rem 1rem;
+border: 1px solid var(--bs-border);
+border-radius: 999px;
+color: var(--bs-coastal-dark);
+background: var(--bs-white-glass);
+} 
+
+.studio-navigation .nav-contact:hover {
+border-color: var(--bs-coastal);
+background: var(--bs-coastal-soft);
+} 
+
+.studio-menu-toggle {
+display: none;
+align-items: center;
+justify-content: center;
+gap: 9px; 
+
+padding: 9px 14px;
+border: 1px solid var(--bs-border);
+border-radius: 999px; 
+
+color: var(--bs-ink);
+background: var(--bs-paper); 
+
+font-size: .82rem;
+font-weight: 600;
+cursor: pointer;
+} 
+
+.menu-toggle-icon {
+font-size: 1rem;
+}
+
+
+/* 06. SHARED LABELS AND LINKS */ 
+
+.coming-soon-subtitle,
+.contact-kicker {
+width: fit-content;
+margin-bottom: 1rem; 
+
+color: var(--bs-coastal);
+font-size: .7rem;
+font-weight: 700;
+letter-spacing: .18em;
+line-height: 1.4;
+text-transform: uppercase;
+} 
+
+.primary-link,
+.secondary-link {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: .65rem; 
+
+min-height: 48px;
+padding: .7rem 1.2rem; 
+
+border-radius: 999px;
+font-size: .84rem;
+font-weight: 700;
+text-decoration: none; 
+
+transition:
+transform .2s ease,
+background-color .2s ease,
+border-color .2s ease;
+} 
+
+.primary-link {
+border: 1px solid var(--bs-coastal-dark);
+color: white;
+background: var(--bs-coastal-dark);
+} 
+
+.primary-link:hover {
+transform: translateY(-2px);
+background: var(--bs-coastal);
+} 
+
+.secondary-link {
+border: 1px solid var(--bs-border);
+color: var(--bs-coastal-dark);
+background: rgba(255, 255, 255, .5);
+} 
+
+.secondary-link:hover {
+transform: translateY(-2px);
+background: var(--bs-coastal-soft);
+} 
+
+.hero-actions {
+display: flex;
+flex-wrap: wrap;
+gap: .75rem;
+margin-top: 1.7rem;
+}
+
+
+/* 07. HERO */ 
+
+.coming-soon-card {
+display: grid;
+grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+align-items: center;
+gap: clamp(2rem, 5vw, 4.5rem); 
+
+padding: clamp(1.2rem, 3vw, 2rem); 
+
+border: 1px solid var(--bs-border);
+border-radius: clamp(1.5rem, 4vw, 3rem); 
+
+background: var(--bs-white-glass);
+box-shadow: var(--bs-shadow); 
+
+backdrop-filter: blur(18px);
+-webkit-backdrop-filter: blur(18px);
+} 
+
+.coming-soon-content {
+min-width: 0;
+padding: clamp(1rem, 3vw, 2.8rem);
+} 
+
+.coming-soon-content h2 {
+max-width: 11ch;
+margin-bottom: 1.5rem;
+} 
+
+.coming-soon-content h2 span,
+.section-heading h2 span,
+.stories-copy h2 span {
+display: block;
+color: var(--bs-coastal-dark);
+} 
+
+.coming-soon-lede {
+max-width: 40rem;
+margin-bottom: 1.2rem; 
+
+color: var(--bs-ink);
+font-size: clamp(1.1rem, 2vw, 1.35rem);
+font-weight: 600;
+line-height: 1.5;
+} 
+
+.coming-soon-content > p:not(.coming-soon-subtitle):not(.coming-soon-lede) {
+max-width: 62ch;
+} 
+
+.coming-soon-belief {
+max-width: 45ch;
+margin: 1.8rem 0 0;
+padding: 1rem 0 1rem 1.25rem; 
+
+border-left: 2px solid var(--bs-gold); 
+
+color: var(--bs-ink);
+font-family: "Cormorant Garamond", Georgia, serif;
+font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+line-height: 1.3;
+} 
+
+.coming-soon-image-wrap {
+position: relative;
+margin: 0;
+overflow: hidden; 
+
+border-radius: clamp(1.2rem, 3vw, 2rem);
+background: var(--bs-shell);
+box-shadow: var(--bs-shadow-soft);
+} 
+
+.coming-soon-image {
+width: 100%;
+min-height: 590px;
+object-fit: cover;
+object-position: center; 
+
+filter: saturate(.88) contrast(.97); 
+
+transition:
+transform .8s ease,
+filter .8s ease;
+} 
+
+.coming-soon-image-wrap:hover .coming-soon-image {
+transform: scale(1.015);
+filter: saturate(.95) contrast(.98);
+} 
+
+.coming-soon-image-caption {
+position: absolute;
+right: 1rem;
+bottom: 1rem;
+left: 1rem; 
+
+padding: .75rem .9rem;
+border: 1px solid rgba(255, 255, 255, .3);
+border-radius: .8rem; 
+
+color: var(--bs-paper);
+background: rgba(40, 34, 29, .45); 
+
+font-size: .72rem;
+letter-spacing: .07em;
+backdrop-filter: blur(10px);
+}
+
+
+/* 08. INTRODUCTION */ 
+
+.studio-introduction {
+display: grid;
+grid-template-columns: .95fr 1.05fr;
+gap: clamp(2rem, 6vw, 6rem); 
+
+margin-top: clamp(3rem, 7vw, 6rem);
+padding: clamp(1.5rem, 4vw, 3rem);
+} 
+
+.section-heading {
+max-width: 760px;
+} 
+
+.section-heading h2 {
+margin-bottom: 1rem;
+} 
+
+.introduction-copy {
+max-width: 65ch;
+padding-top: 1rem;
+} 
+
+.introduction-copy p:first-child {
+color: var(--bs-ink);
+font-family: "Cormorant Garamond", Georgia, serif;
+font-size: 1.7rem;
+line-height: 1.25;
+}
+
+
+/* 09. SHARED PANELS */ 
+
+.studio-pillars,
+.studio-approach,
+.backyard-stories,
+.creative-collections,
+.studio-philosophy,
+.backyard-reflections,
+.studio-about,
+.contact-section {
+margin-top: clamp(2rem, 6vw, 5rem);
+padding: clamp(1.5rem, 5vw, 4rem); 
+
+border: 1px solid var(--bs-border);
+border-radius: clamp(1.5rem, 4vw, 2.5rem); 
+
+background: rgba(255, 253, 249, .7);
+box-shadow: var(--bs-shadow-soft);
+}
+
+
+/* 10. WHAT WE DO */ 
+
+.studio-pillars-heading {
+max-width: 760px;
+margin-bottom: 2.5rem;
+} 
+
+.studio-pillars-heading p:last-child {
+max-width: 65ch;
+margin-top: 1rem;
+} 
+
+.studio-pillars-grid {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 1px; 
+
+overflow: hidden; 
+
+border: 1px solid var(--bs-border-soft);
+border-radius: 1.25rem;
+background: var(--bs-border-soft);
+} 
+
+.studio-pillar {
+min-height: 245px;
+padding: clamp(1.2rem, 3vw, 2rem);
+background: rgba(255, 255, 255, .72);
+transition: background-color .25s ease;
+} 
+
+.studio-pillar:hover {
+background: #fff;
+} 
+
+.studio-pillar-number {
+display: block;
+margin-bottom: 1.7rem; 
+
+color: var(--bs-gold);
+font-size: .75rem;
+font-weight: 700;
+letter-spacing: .14em;
+} 
+
+.studio-pillar h3 {
+margin-bottom: .8rem;
+} 
+
+.studio-pillar p {
+margin-bottom: 0;
+font-size: .92rem;
+} 
+
+.pillar-feature {
+background: rgba(135, 145, 122, .07);
+}
+
+
+/* 11. APPROACH */ 
+
+.studio-approach {
+background:
+linear-gradient(
+135deg,
+rgba(135, 145, 122, .08),
+rgba(255, 253, 249, .85)
+);
+} 
+
+.studio-approach > .section-heading {
+margin-bottom: 2.5rem;
+} 
+
+.approach-grid {
+display: grid;
+grid-template-columns: repeat(5, minmax(0, 1fr));
+gap: 1rem;
+} 
+
+.approach-grid article {
+padding: 1.2rem 1rem;
+border-top: 1px solid var(--bs-gold);
+} 
+
+.approach-grid article > span,
+.story-examples article > span,
+.collection-items article > span {
+display: block;
+margin-bottom: 1.2rem; 
+
+color: var(--bs-gold);
+font-size: .75rem;
+font-weight: 700;
+letter-spacing: .14em;
+} 
+
+.approach-grid h3 {
+margin-bottom: .7rem;
+} 
+
+.approach-grid p {
+margin: 0;
+font-size: .88rem;
+}
+
+
+/* 12. BACKYARD STORIES */ 
+
+.backyard-stories {
+display: grid;
+grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr);
+align-items: center;
+gap: clamp(2rem, 5vw, 5rem); 
+
+background:
+radial-gradient(
+circle at 90% 20%,
+rgba(184, 155, 94, .12),
+transparent 22rem
+),
+var(--bs-paper);
+} 
+
+.stories-copy {
+min-width: 0;
+} 
+
+.stories-copy h2 {
+max-width: 15ch;
+margin-bottom: 1.4rem;
+} 
+
+.story-examples {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 1rem;
+margin: 2rem 0;
+} 
+
+.story-examples > div {
+padding: 1.2rem;
+border: 1px solid var(--bs-border-soft);
+border-radius: 1rem;
+background: rgba(255, 255, 255, .7);
+} 
+
+.story-examples > div > span {
+color: var(--bs-gold);
+font-size: .72rem;
+font-weight: 700;
+} 
+
+.story-examples h3 {
+margin: .6rem 0;
+font-size: 1.45rem;
+} 
+
+.story-examples p {
+margin: 0;
+font-size: .85rem;
+} 
+
+.stories-note {
+display: flex;
+flex-direction: column;
+justify-content: center; 
+
+min-height: 350px;
+padding: 2rem; 
+
+border: 1px solid var(--bs-border);
+border-radius: 2rem; 
+
+color: var(--bs-ink);
+background:
+linear-gradient(
+145deg,
+rgba(135, 145, 122, .15),
+rgba(184, 155, 94, .12)
+); 
+
+text-align: center;
+} 
+
+.stories-note-label {
+margin: 0;
+color: var(--bs-coastal-dark);
+font-family: "Cormorant Garamond", Georgia, serif;
+font-size: 1.5rem;
+font-style: italic;
+} 
+
+.stories-note-title {
+margin: .2rem 0;
+color: var(--bs-ink);
+font-family: "Cormorant Garamond", Georgia, serif;
+font-size: clamp(2.4rem, 4vw, 3.5rem);
+line-height: 1;
+} 
+
+.stories-note > span {
+margin-top: 1.5rem;
+color: var(--bs-ink-muted);
+font-size: .72rem;
+letter-spacing: .08em;
+}
+
+
+/* 13. CREATIVE COLLECTIONS */ 
+
+.creative-collections {
+background: rgba(255, 253, 249, .55);
+} 
+
+.creative-collections > .section-heading {
+margin-bottom: 2.5rem;
+} 
+
+.collection-items {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 1rem;
+} 
+
+.collection-items article {
+min-height: 190px;
+padding: 1.5rem; 
+
+border: 1px solid var(--bs-border-soft);
+border-radius: 1rem; 
+
+background: rgba(255, 255, 255, .65);
+} 
+
+.collection-items h3 {
+margin-bottom: .75rem;
+} 
+
+.collection-items p {
+margin: 0;
+font-size: .9rem;
+}
+
+
+/* 14. PHILOSOPHY */ 
+
+.studio-philosophy {
+text-align: center;
+} 
+
+.studio-philosophy .contact-kicker {
+margin-inline: auto;
+} 
+
+.studio-philosophy h2 {
+max-width: 15ch;
+margin-inline: auto;
+} 
+
+.studio-philosophy > p:not(.contact-kicker) {
+max-width: 65ch;
+margin: 1.25rem auto 0;
+} 
+
+.studio-principles {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: .6rem;
+margin-top: 2rem;
+} 
+
+.studio-principles span {
+padding: .55rem .8rem;
+border: 1px solid var(--bs-border);
+border-radius: 999px; 
+
+color: var(--bs-ink-soft);
+background: rgba(255, 255, 255, .65); 
+
+font-size: .76rem;
+font-weight: 600;
+}
+
+
+/* 15. BACKYARD REFLECTIONS */ 
+
+.backyard-reflections {
+--reflection-cream: #f8f5ee;
+--reflection-paper: #fffdf9;
+--reflection-lavender: #76617f;
+--reflection-ink: #332e2a;
+--reflection-muted: #6f675f;
+--reflection-gold: #b89b5e;
+--reflection-border: rgba(118, 97, 127, .22); 
+
+padding: clamp(3rem, 7vw, 5.5rem) clamp(1rem, 3vw, 2rem); 
+
+color: var(--reflection-ink);
+background: var(--reflection-cream);
+border-color: var(--reflection-border);
+} 
+
+.reflections-inner {
+width: 100%;
+max-width: 1060px;
+margin: 0 auto;
+} 
+
+.reflections-heading {
+max-width: 700px;
+margin: 0 auto 2.75rem;
+text-align: center;
+} 
+
+.reflections-eyebrow {
+margin-bottom: .9rem;
+color: var(--reflection-lavender);
+font-size: .72rem;
+font-weight: 700;
+letter-spacing: .18em;
+text-transform: uppercase;
+} 
+
+.reflections-heading h2 {
+color: var(--reflection-lavender);
+} 
+
+.reflections-intro {
+max-width: 590px;
+margin: 1rem auto 0;
+color: var(--reflection-muted);
+} 
+
+.reflection-card {
+display: grid;
+grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+align-items: center;
+gap: clamp(1.75rem, 5vw, 4rem); 
+
+padding: clamp(1rem, 3.5vw, 2.75rem); 
+
+border: 1px solid var(--reflection-border);
+border-radius: 1.25rem; 
+
+background: var(--reflection-paper);
+box-shadow: 0 16px 45px rgba(55, 43, 58, .06);
+} 
+
+.reflection-artwork img {
+width: 100%;
+max-width: 440px;
+height: auto;
+margin: 0 auto;
+} 
+
+.reflection-content {
+min-width: 0;
+} 
+
+.reflection-category {
+margin-bottom: .9rem;
+color: var(--reflection-gold);
+font-size: .7rem;
+font-weight: 700;
+letter-spacing: .15em;
+text-transform: uppercase;
+} 
+
+.reflection-content h3 {
+margin-bottom: 1.15rem;
+color: var(--reflection-ink);
+font-size: clamp(1.8rem, 3vw, 2.65rem);
+} 
+
+.reflection-content > p:not(.reflection-category) {
+color: var(--reflection-muted);
+} 
+
+.reflection-read-link {
+display: inline-flex;
+gap: .65rem;
+margin-top: .3rem;
+padding-bottom: .35rem; 
+
+border-bottom: 1px solid var(--reflection-gold);
+color: var(--reflection-lavender); 
+
+font-weight: 700;
+text-decoration: none;
+} 
+
+.reflection-read-link:hover {
+color: var(--reflection-ink);
+} 
+
+.reflection-share {
+display: flex;
+flex-wrap: wrap;
+gap: .7rem 1.2rem;
+margin-top: 1.5rem;
+padding-top: 1.15rem;
+border-top: 1px solid var(--reflection-border);
+} 
+
+.reflection-share a {
+color: var(--reflection-muted);
+font-size: .84rem;
+text-underline-offset: 4px;
+} 
+
+.reflections-signoff {
+margin: 2rem 0 0;
+color: var(--reflection-muted);
+font-family: "Cormorant Garamond", Georgia, serif;
+font-size: 1.05rem;
+font-style: italic;
+text-align: center;
+}
+
+
+/* 16. ABOUT */ 
+
+.studio-about {
+display: grid;
+grid-template-columns: .9fr 1.1fr;
+gap: clamp(2rem, 6vw, 5rem);
+} 
+
+.about-heading h2 {
+max-width: 12ch;
+} 
+
+.about-copy {
+max-width: 65ch;
+} 
+
+.about-signoff {
+margin-top: 1.5rem;
+padding-left: 1rem;
+border-left: 2px solid var(--bs-gold); 
+
+color: var(--bs-ink);
+font-family: "Cormorant Garamond", Georgia, serif;
+font-size: 1.5rem;
+line-height: 1.3;
+} 
+
+/* 17. CONTACT */ 
+
+.contact-section {
+scroll-margin-top: 2rem;
+} 
+
+.contact-inner {
+display: grid; 
+
+/* Keep the introduction left and the form right. */
+grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); 
+
+align-items: start;
+column-gap: clamp(2rem, 6vw, 5rem);
+} 
+
+.contact-copy {
+min-width: 0;
+position: static;
+} 
+
+.contact-copy h2 {
+max-width: 10ch;
+margin-bottom: 1.3rem;
+} 
+
+.contact-copy p {
+max-width: 45ch;
+} 
+
+.contact-note {
+margin-top: 2rem;
+color: var(--bs-coastal-dark);
+font-family: "Cormorant Garamond", Georgia, serif;
+font-size: 1.45rem;
+font-style: italic;
+} 
+
+.contact-actions {
+min-width: 0;
+} 
+
+.contact-form {
+display: grid;
+gap: 1rem;
+} 
+
+.form-group {
+display: grid;
+gap: .45rem;
+} 
+
+.form-group label {
+color: var(--bs-ink);
+font-size: .8rem;
+font-weight: 700;
+} 
+
+.form-group input,
+.form-group textarea {
+width: 100%;
+padding: .85rem .95rem; 
+
+border: 1px solid rgba(143, 119, 103, .3);
+border-radius: .85rem; 
+
+color: var(--bs-ink);
+background: rgba(255, 255, 255, .72); 
+
+outline: none; 
+
+transition:
+border-color .2s ease,
+box-shadow .2s ease,
+background-color .2s ease;
+} 
+
+.form-group input {
+min-height: 50px;
+} 
+
+.form-group textarea {
+min-height: 140px;
+resize: vertical;
+} 
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+color: #9a9188;
+} 
+
+.form-group input:focus,
+.form-group textarea:focus {
+border-color: rgba(135, 145, 122, .72);
+background: #fff;
+box-shadow: 0 0 0 4px rgba(135, 145, 122, .1);
+}
+
+
+/* 18. CONTACT BUTTONS */ 
+
+.contact-submit,
+.whatsapp-button {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: .6rem; 
+
+width: 100%;
+min-height: 50px;
+padding: .8rem 1.25rem; 
+
+border-radius: 999px;
+font-weight: 700;
+text-decoration: none;
+cursor: pointer; 
+
+transition:
+transform .2s ease,
+background-color .2s ease,
+box-shadow .2s ease;
+} 
+
+.contact-submit {
+border: 1px solid var(--bs-coastal-dark);
+color: #fff;
+background: var(--bs-coastal-dark);
+} 
+
+.contact-submit:hover {
+transform: translateY(-2px);
+background: var(--bs-coastal);
+box-shadow: 0 10px 24px rgba(79, 111, 129, .18);
+} 
+
+.whatsapp-button {
+border: 1px solid rgba(135, 145, 122, .3);
+color: var(--bs-coastal-dark);
+background: var(--bs-coastal-soft);
+} 
+
+.whatsapp-button:hover {
+transform: translateY(-2px);
+background: rgba(135, 145, 122, .18);
+} 
+
+.whatsapp-icon {
+margin-right: .3rem;
+} 
+
+.contact-divider {
+display: flex;
+align-items: center;
+gap: 1rem;
+margin: 1.2rem 0;
+} 
+
+.contact-divider::before,
+.contact-divider::after {
+content: "";
+flex: 1;
+height: 1px;
+background: var(--bs-border);
+} 
+
+.contact-divider span {
+color: var(--bs-ink-muted);
+font-size: .75rem;
+letter-spacing: .12em;
+text-transform: uppercase;
+}
+
+
+/* 19. FORM STATUS */ 
+
+.form-message {
+display: flex;
+flex-direction: column;
+gap: .25rem;
+margin-bottom: 1rem;
+padding: 1rem 1.1rem;
+border-radius: .9rem;
+font-size: .9rem;
+} 
+
+.form-message[hidden] {
+display: none !important;
+} 
+
+.success-message {
+border: 1px solid rgba(135, 145, 122, .28);
+color: var(--bs-coastal-dark);
+background: rgba(135, 145, 122, .08);
+} 
+
+.error-message {
+border: 1px solid rgba(143, 119, 103, .28);
+color: var(--bs-ink);
+background: rgba(143, 119, 103, .08);
+} 
+
+.form-message span {
+color: var(--bs-ink-soft);
+}
+
+
+/* 20. SPAM TRAP */ 
+
+.website-field {
+position: absolute !important;
+width: 1px !important;
+height: 1px !important;
+padding: 0 !important;
+margin: -1px !important;
+overflow: hidden !important;
+clip: rect(0, 0, 0, 0) !important;
+white-space: nowrap !important;
+border: 0 !important;
+}
+
+
+/* 21. FOOTER */ 
+
+.coming-soon-footer {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: .7rem; 
+
+padding: 3rem 1rem 1rem;
+text-align: center;
+} 
+
+.coming-soon-footer-logo {
+width: 64px;
+opacity: .7;
+filter: drop-shadow(0 2px 8px rgba(22, 31, 42, .12));
+} 
+
+.coming-soon-footer p {
+margin: 0;
+color: var(--bs-ink-soft);
+font-family: "Cormorant Garamond", Georgia, serif;
+font-size: 1.3rem;
+} 
+
+.coming-soon-footer small {
+color: var(--bs-ink-muted);
+font-size: .72rem;
+letter-spacing: .05em;
+}
+
+
+/* 22. TABLET */ 
+
+@media (max-width: 900px) { 
+
+.coming-soon-topline {
+position: relative;
+flex-wrap: wrap;
+gap: 1rem;
+} 
+
+.studio-menu-toggle {
+display: inline-flex;
+margin-left: auto;
+} 
+
+.studio-navigation {
+display: none;
+flex: 0 0 100%;
+flex-direction: column;
+align-items: stretch;
+gap: 0; 
+
+padding: .6rem; 
+
+border: 1px solid var(--bs-border-soft);
+border-radius: 1.1rem; 
+
+background: var(--bs-paper);
+box-shadow: var(--bs-shadow-soft);
+} 
+
+.studio-navigation.is-open {
+display: flex;
+} 
+
+.studio-navigation a {
+display: block;
+padding: .75rem .85rem;
+border-radius: .65rem;
+} 
+
+.studio-navigation a:hover {
+background: var(--bs-coastal-soft);
+} 
+
+.coming-soon-card {
+grid-template-columns: minmax(0, 1fr) minmax(260px, .85fr);
+gap: 1.5rem;
+} 
+
+.coming-soon-content {
+padding: 1rem;
+} 
+
+.coming-soon-content h1 {
+font-size: clamp(3rem, 6vw, 4.5rem);
+} 
+
+.coming-soon-image {
+min-height: 500px;
+} 
+
+.studio-pillars-grid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+} 
+
+.approach-grid {
+grid-template-columns: repeat(3, minmax(0, 1fr));
+} 
+
+.studio-introduction,
+.studio-about {
+grid-template-columns: .9fr 1.1fr;
+gap: 2rem;
+} 
+
+/* Contact stays side-by-side on tablets. */
+.contact-inner {
+grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+column-gap: clamp(1.25rem, 3vw, 2.5rem);
+} 
+
+.contact-copy h2 {
+font-size: clamp(2.3rem, 4vw, 3rem);
+} 
+
+.contact-actions {
+min-width: 0;
+} 
+
+}
+
+
+/* 23. MOBILE */ 
+
+@media (max-width: 640px) { 
+
+.coming-soon-shell {
+width: min(calc(100% - 1rem), var(--bs-max));
+padding-top: .5rem;
+} 
+
+.coming-soon-topline {
+margin-bottom: .8rem;
+} 
+
+.brand-home img {
+width: 65px;
+} 
+
+.coming-soon-card {
+grid-template-columns: 1fr;
+gap: 0;
+padding: .65rem;
+border-radius: 1.35rem;
+} 
+
+.coming-soon-image-wrap {
+order: -1;
+} 
+
+.coming-soon-image {
+min-height: 320px;
+} 
+
+.coming-soon-content {
+padding: 1.5rem .8rem;
+} 
+
+.coming-soon-content h1 {
+max-width: 10ch;
+font-size: clamp(3.2rem, 14vw, 4.6rem);
+} 
+
+.coming-soon-lede {
+font-size: 1.08rem;
+} 
+
+.hero-actions {
+align-items: stretch;
+flex-direction: column;
+} 
+
+.hero-actions a {
+width: 100%;
+} 
+
+.studio-introduction,
+.studio-about {
+grid-template-columns: 1fr;
+gap: 1.25rem;
+padding: 1.2rem .5rem;
+} 
+
+.studio-pillars,
+.studio-approach,
+.backyard-stories,
+.creative-collections,
+.studio-philosophy,
+.backyard-reflections,
+.studio-about,
+.contact-section {
+margin-top: 1.2rem;
+padding: 1.4rem 1rem;
+border-radius: 1.35rem;
+} 
+
+.studio-pillars-grid,
+.collection-items {
+grid-template-columns: 1fr;
+} 
+
+.studio-pillar {
+min-height: auto;
+} 
+
+.studio-pillar-number {
+margin-bottom: 1rem;
+} 
+
+.approach-grid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+} 
+
+.backyard-stories {
+grid-template-columns: 1fr;
+} 
+
+.stories-note {
+min-height: 260px;
+} 
+
+.story-examples {
+grid-template-columns: 1fr;
+} 
+
+.studio-principles {
+justify-content: flex-start;
+} 
+
+.studio-principles span {
+font-size: .7rem;
+} 
+
+.reflection-card {
+grid-template-columns: 1fr;
+gap: 1.5rem;
+padding: 1rem;
+} 
+
+.reflection-artwork img {
+max-width: 390px;
+} 
+
+.reflection-share {
+flex-direction: column;
+align-items: flex-start;
+} 
+
+/* Contact becomes one column only on mobile. */
+.contact-inner {
+grid-template-columns: 1fr;
+row-gap: 1.5rem;
+} 
+
+.contact-copy h2 {
+max-width: 12ch;
+font-size: 2.8rem;
+} 
+
+.contact-actions {
+width: 100%;
+} 
+
+.coming-soon-footer {
+padding-top: 2rem;
+} 
+
+}
+
+
+/* 24. SMALL SCREENS */ 
+
+@media (max-width: 380px) { 
+
+.coming-soon-content h1 {
+font-size: 2.9rem;
+} 
+
+.coming-soon-content {
+padding-inline: .55rem;
+} 
+
+.coming-soon-image {
+min-height: 280px;
+} 
+
+.approach-grid {
+grid-template-columns: 1fr;
+} 
+
+}
+
+
+/* 25. REDUCED MOTION */ 
+
+@media (prefers-reduced-motion: reduce) { 
+
+html {
+scroll-behavior: auto;
+} 
+
+*,
+*::before,
+*::after {
+scroll-behavior: auto !important;
+transition-duration: .01ms !important;
+animation-duration: .01ms !important;
+animation-iteration-count: 1 !important;
+} 
+
+}
+
+
+/* =========================================================
+   BACKYARD STUDIO
+   Consolidated Backyard Studio Palette
+   ========================================================= */
+
+:root {
+  /* Original foundational colours retained */
+  --bs-linen: #f7f2ea;
+  --bs-paper: #fffdf9;
+  --bs-shell: #eee6da;
+
+  --bs-gold: #b89b5e;
+  --bs-gold-soft: rgba(184, 155, 94, .15);
+
+  --bs-lavender: #76617f;
+  --bs-ink-muted: #8a8178;
+
+  /* Dusty sage / olive replacing coastal blue */
+  --bs-coastal: #87917a;
+  --bs-coastal-dark: #68745d;
+  --bs-coastal-soft: rgba(135, 145, 122, .13);
+}
+
+/* Updated colour references */
+
+::selection {
+  background: rgba(135, 145, 122, .22);
+}
+
+:focus-visible {
+  outline-color: rgba(135, 145, 122, .6);
+}
+
+.studio-navigation a:hover {
+  color: var(--bs-coastal-dark);
+}
+
+.studio-navigation .nav-contact:hover {
+  border-color: var(--bs-coastal);
+  background: var(--bs-coastal-soft);
+}
+
+.primary-link,
+.contact-submit {
+  border-color: var(--bs-coastal-dark);
+  background: var(--bs-coastal-dark);
+}
+
+.primary-link:hover,
+.contact-submit:hover {
+  background: #78856b;
+}
+
+.secondary-link,
+.whatsapp-button {
+  color: var(--bs-coastal-dark);
+}
+
+.secondary-link:hover,
+.whatsapp-button:hover {
+  background: var(--bs-coastal-soft);
+}
+
+
+/* =========================================================
+   NEW: DESIGN VISUALISATION
+   ========================================================= */
+
+.studio-visualisation {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+
+  margin-top: clamp(2rem, 6vw, 5rem);
+  padding: clamp(1.5rem, 5vw, 4rem);
+
+  border: 1px solid var(--bs-border);
+  border-radius: clamp(1.5rem, 4vw, 2.5rem);
+
+  background: rgba(255, 253, 249, .78);
+  box-shadow: var(--bs-shadow-soft);
+}
+
+.visualisation-image {
+  min-width: 0;
+  height: 100%;
+  min-height: 520px;
+
+  overflow: hidden;
+  border-radius: 1.5rem;
+
+  background: var(--bs-shell);
+}
+
+.visualisation-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  object-fit: cover;
+  object-position: center;
+
+  filter: saturate(.88);
+
+  transition: transform .7s ease;
+}
+
+.visualisation-image:hover img {
+  transform: scale(1.025);
+}
+
+.visualisation-copy {
+  min-width: 0;
+}
+
+.visualisation-copy h2 {
+  margin-bottom: 1.3rem;
+}
+
+.visualisation-copy h2 span {
+  display: block;
+  color: var(--bs-coastal-dark);
+}
+
+.visualisation-list {
+  display: grid;
+  gap: .8rem;
+
+  margin: 1.6rem 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.visualisation-list li {
+  position: relative;
+  padding-left: 1.7rem;
+
+  color: var(--bs-ink-soft);
+  font-size: .92rem;
+}
+
+.visualisation-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+
+  color: var(--bs-gold);
+  font-weight: 700;
+}
+
+.visualisation-scope {
+  margin-top: 1.7rem;
+  padding: 1.2rem;
+
+  border-left: 2px solid var(--bs-gold);
+  border-radius: 0 .8rem .8rem 0;
+
+  background: var(--bs-coastal-soft);
+}
+
+.visualisation-scope strong {
+  display: block;
+  margin-bottom: .5rem;
+
+  color: var(--bs-ink);
+  font-size: .85rem;
+}
+
+.visualisation-scope p {
+  margin: 0;
+  font-size: .82rem;
+}
+
+
+/* =========================================================
+   NEW: WORKING TOGETHER
+   ========================================================= */
+
+.studio-payment {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+
+  margin-top: clamp(2rem, 6vw, 5rem);
+  padding: clamp(1.5rem, 5vw, 4rem);
+
+  border: 1px solid var(--bs-border);
+  border-radius: clamp(1.5rem, 4vw, 2.5rem);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(135, 145, 122, .13),
+      rgba(255, 253, 249, .9)
+    );
+
+  box-shadow: var(--bs-shadow-soft);
+}
+
+.payment-heading h2 {
+  max-width: 13ch;
+}
+
+.payment-heading h2 span {
+  display: block;
+  color: var(--bs-coastal-dark);
+}
+
+.payment-copy {
+  max-width: 65ch;
+}
+
+.payment-copy strong {
+  color: var(--bs-ink);
+}
+
+.payment-note {
+  margin-top: 1.5rem;
+  padding: 1rem 0 1rem 1.2rem;
+
+  border-left: 2px solid var(--bs-gold);
+
+  color: var(--bs-coastal-dark);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
+  font-style: italic;
+}
+
+
+/* =========================================================
+   RESPONSIVE ADDITIONS
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .studio-visualisation {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: 1.5rem;
+  }
+
+  .visualisation-image,
+  .visualisation-image img {
+    min-height: 450px;
+  }
+
+  .studio-payment {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 2rem;
+  }
+
+}
+
+@media (max-width: 640px) {
+
+  .studio-visualisation,
+  .studio-payment {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    margin-top: 1.2rem;
+    padding: 1.4rem 1rem;
+
+    border-radius: 1.35rem;
+  }
+
+  .visualisation-image {
+    min-height: 0;
+    height: 360px;
+  }
+
+  .visualisation-image img {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .visualisation-copy h2,
+  .payment-heading h2 {
+    max-width: 100%;
+  }
+
+}
+
+
+
+/* ==========================================
+   06. WORKING TOGETHER - PAYMENT INTRODUCTION
+========================================== */
+
+.payment-introduction {
+    display: block !important;
+    width: 100%;
+    padding: clamp(4rem, 8vw, 7rem) 1.5rem;
+    text-align: center !important;
+    box-sizing: border-box;
+}
+
+/* REMOVE ALL GRID AND COLUMN BEHAVIOUR */
+
+.payment-introduction .section-heading {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    grid-template-columns: none !important;
+    grid-template-rows: none !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+
+    text-align: center !important;
+    gap: 0;
+}
+
+/* SMALL INTRODUCTION LABEL */
+
+.payment-introduction .contact-kicker {
+    display: block;
+    width: 100%;
+    margin: 0 auto 1.2rem !important;
+
+    color: var(--bs-coastal-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    text-align: center !important;
+}
+
+/* MAIN HEADING */
+
+.payment-introduction h2 {
+    display: block;
+    width: 100%;
+    max-width: 680px;
+
+    margin: 0 auto 1.5rem !important;
+    padding: 0;
+
+    text-align: center !important;
+    line-height: 1.15;
+}
+
+.payment-introduction h2 span {
+    display: block;
+    width: 100%;
+    color: var(--bs-coastal-dark);
+    text-align: center !important;
+}
+
+/* DECORATIVE DIVIDER */
+
+.payment-introduction .heading-divider {
+    display: block;
+    width: 55px;
+    height: 2px;
+
+    margin: 0 auto 2rem !important;
+    background: var(--bs-gold);
+}
+
+/* BODY COPY */
+
+.payment-introduction .section-heading > p:not(.contact-kicker):not(.payment-note) {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+
+    margin: 0 auto 1.3rem !important;
+    padding: 0;
+
+    color: var(--bs-ink-muted);
+    line-height: 1.85;
+    text-align: center !important;
+}
+
+.payment-introduction .section-heading strong {
+    color: var(--bs-ink);
+}
+
+/* FINAL PAYMENT NOTE */
+
+.payment-introduction .payment-note {
+    display: block;
+    width: 100%;
+    max-width: 580px;
+
+    margin: 2rem auto 0 !important;
+    padding: 1.3rem 1.8rem;
+
+    border-radius: 18px;
+    background: var(--bs-coastal-soft);
+
+    color: var(--bs-coastal-dark);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.6;
+
+    text-align: center !important;
+    box-sizing: border-box;
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
+
+    .payment-introduction {
+        padding: 4rem 1.2rem;
+    }
+
+    .payment-introduction .section-heading {
+        width: 100%;
+    }
+
+    .payment-introduction h2 {
+        font-size: clamp(2rem, 8vw, 2.7rem);
+    }
+
+    .payment-introduction .payment-note {
+        padding: 1.1rem;
+        font-size: 1.15rem;
+    }
+}
+
+/* =========================================================
+   BRAND WORLDS: BACKYARD STORIES + DEARLY YOURS
+   Shared layout language, individual colour identities.
+   ========================================================= */
+
+/* Backyard Stories: parchment, lavender and antique gold */
+.backyard-stories {
+    background:
+        radial-gradient(circle at 90% 20%, rgba(118, 97, 127, .10), transparent 22rem),
+        var(--stories-parchment);
+    border-color: rgba(118, 97, 127, .20);
+}
+
+.backyard-stories .stories-copy > .contact-kicker,
+.backyard-stories .stories-note-label,
+.backyard-stories .stories-note-title {
+    color: var(--stories-lavender);
+}
+
+.backyard-stories .story-examples > div {
+    background: rgba(255, 253, 249, .82);
+    border-color: rgba(118, 97, 127, .18);
+}
+
+.backyard-stories .story-examples > div > span {
+    color: var(--stories-gold);
+}
+
+.backyard-stories .stories-note {
+    color: var(--stories-ink);
+    border-color: rgba(118, 97, 127, .22);
+    background: linear-gradient(145deg, rgba(169, 155, 176, .22), rgba(184, 155, 94, .12));
+}
+
+.backyard-stories .stories-note > span {
+    color: var(--bs-ink-muted);
+}
+
+/* Dearly Yours: a warm, boutique expression of the parent studio */
+.dearly-yours {
+    display: block;
+    color: var(--dearly-cocoa);
+    background:
+        radial-gradient(circle at 92% 12%, rgba(216, 191, 192, .22), transparent 23rem),
+        var(--dearly-ivory);
+    border-color: rgba(183, 169, 154, .36);
+}
+
+.dearly-yours-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+}
+
+.dearly-yours-heading {
+    max-width: 720px;
+    margin-bottom: 2.4rem;
+}
+
+.dearly-yours .dearly-eyebrow {
+    color: var(--dearly-sage);
+}
+
+.dearly-yours h2,
+.dearly-yours h3 {
+    color: var(--dearly-cocoa);
+}
+
+.dearly-yours-heading h2 span {
+    color: var(--dearly-sage);
+}
+
+.dearly-yours .dearly-tagline {
+    margin-top: 1rem;
+    color: #746B62;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+    font-style: italic;
+}
+
+.dearly-yours .dearly-intro {
+    max-width: 68ch;
+    color: #746B62;
+}
+
+.dearly-collections {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.dearly-card {
+    min-height: 205px;
+    padding: 1.5rem;
+    border: 1px solid rgba(183, 169, 154, .34);
+    border-radius: 1.2rem;
+    background: rgba(255, 253, 249, .82);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.dearly-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(81, 72, 63, .07);
+}
+
+.dearly-card-number {
+    display: block;
+    margin-bottom: 1.1rem;
+    color: var(--dearly-gold);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+}
+
+.dearly-card h3 {
+    margin-bottom: .65rem;
+    font-size: 1.5rem;
+}
+
+.dearly-card p {
+    margin: 0;
+    color: #746B62;
+    font-size: .9rem;
+}
+
+.dearly-yours .dearly-footnote {
+    max-width: 65ch;
+    margin: 1.2rem 0 1.5rem;
+    color: #746B62;
+    font-size: .88rem;
+}
+
+.dearly-yours .dearly-link {
+    border-color: var(--dearly-sage);
+    color: #fff;
+    background: var(--dearly-sage);
+}
+
+.dearly-yours .dearly-link:hover {
+    background: #68745D;
+}
+
+/* Mobile layout for the Dearly Yours collection cards */
+@media (max-width: 900px) {
+    .dearly-collections {
+        grid-template-columns: 1fr;
+    }
+
+    .dearly-card {
+        min-height: auto;
+    }
+}
